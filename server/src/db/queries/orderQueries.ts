@@ -61,8 +61,7 @@ export async function getAllOrders(status?: string) {
     const query = `
         SELECT id, item_id, quantity, total_price, status, created_at
         FROM orders
-        WHERE status = 'placed'
-          AND ($1::varchar IS NULL OR status = $1)
+        WHERE ($1::varchar IS NULL OR status = $1)
         ORDER BY created_at DESC;
     `;
 
