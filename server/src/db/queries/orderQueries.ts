@@ -11,8 +11,7 @@ export async function placeOrder(itemId: string, quantity: number) {
             SELECT id, price, stock
             FROM items
             WHERE id = $1;
-        `,
-            [itemId],
+        `,            [itemId],
         );
 
         const item = itemResult.rows[0];
@@ -30,15 +29,15 @@ export async function placeOrder(itemId: string, quantity: number) {
         await client.query(
             `
             UPDATE items
-            SET stock = $1,
+            SET stock = stock - $1,
                 updated_at = CURRENT_TIMESTAMP
-            WHERE id = $2;
+            WHERE id = $2
+              AND stock >= $1;
         `,
-            [item.stock - quantity, itemId],
+            [quantity, itemId],
         );
 
-        const orderResult = await client.query(
-            `
+        const orderResult = await client.query(            `
             INSERT INTO orders(item_id, quantity, total_price)
             VALUES ($1, $2, $3)
             RETURNING id, item_id, quantity, total_price, status, created_at;
