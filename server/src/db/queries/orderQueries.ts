@@ -40,7 +40,7 @@ export async function placeOrder(itemId: string, quantity: number) {
 
         const orderResult = await client.query(
             `
-            INSERT INTO orders(item_id, quantity, total_price)
+            INSERT INTO orders(item_id, total_price, quantity)
             VALUES ($1, $2, $3)
             RETURNING id, item_id, quantity, total_price, status, created_at;
         `,

@@ -34,7 +34,7 @@ export async function createItem(name: string, price: number, stock: number) {
     }
 
     const insertQuery = `
-        INSERT INTO items(name, price, stock)
+        INSERT INTO items(name, stock, price)
         VALUES ($1, $2, $3)
         RETURNING id, name, price, stock;
     `;
