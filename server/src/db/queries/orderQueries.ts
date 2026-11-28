@@ -93,6 +93,7 @@ export async function cancelOrder(id: string) {
             UPDATE orders
             SET status = 'cancelled'
             WHERE id = $1
+              AND status != 'cancelled'
             RETURNING id, item_id, quantity, total_price, status, created_at;
         `,
             [id],
