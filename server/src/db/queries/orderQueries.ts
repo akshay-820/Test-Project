@@ -10,8 +10,7 @@ export async function placeOrder(itemId: string, quantity: number) {
             `
             SELECT id, price, stock
             FROM items
-            WHERE id = $1
-            FOR UPDATE;
+            WHERE id = $1;
         `,
             [itemId],
         );
@@ -31,11 +30,11 @@ export async function placeOrder(itemId: string, quantity: number) {
         await client.query(
             `
             UPDATE items
-            SET stock = stock - $1,
+            SET stock = $1,
                 updated_at = CURRENT_TIMESTAMP
             WHERE id = $2;
         `,
-            [quantity, itemId],
+            [item.stock - quantity, itemId],
         );
 
         const orderResult = await client.query(

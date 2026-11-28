@@ -34,7 +34,7 @@ describe("placeOrder", () => {
             .mockResolvedValueOnce({}); // COMMIT
 
         await expect(placeOrder("i1", 2)).resolves.toEqual({ order });
-        expect(client.query.mock.calls[2]?.[1]).toEqual([2, "i1"]);
+        expect(client.query.mock.calls[2]?.[1]).toEqual([3, "i1"]);
         expect(client.query.mock.calls[3]?.[1]).toEqual(["i1", 2, 20]);
         expect(client.query.mock.calls[4]?.[0]).toBe("COMMIT");
         expect(client.release).toHaveBeenCalled();
