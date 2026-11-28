@@ -10,7 +10,8 @@ export async function placeOrder(itemId: string, quantity: number) {
             `
             SELECT id, price, stock
             FROM items
-            WHERE id = $1;
+            WHERE id = $1
+            FOR UPDATE;
         `,
             [itemId],
         );
